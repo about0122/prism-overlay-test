@@ -4,7 +4,7 @@
 #canvas{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--fit,1));pointer-events:none}
 #effect{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;width:540px;filter:drop-shadow(0 7px 28px #06366c70)}
 #effect[hidden],#poll[hidden]{display:none}#mark{width:250px;height:250px;margin:auto;animation:arrive .4s cubic-bezier(.12,.8,.25,1.1)}#effect h1{margin:10px 0 0;color:#fcdf92;text-shadow:0 2px 6px #030b1b;font-size:64px;letter-spacing:4px}
-#poll{position:absolute;left:42px;top:72px;width:570px;padding:35px 32px;border:2px solid #63d9ff93;border-radius:28px;background:linear-gradient(130deg,#061830ed,#092f52d9);box-shadow:0 15px 40px #00122055}
+#poll{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:570px;padding:35px 32px;border:2px solid #63d9ff93;border-radius:28px;background:linear-gradient(130deg,#061830ed,#092f52d9);box-shadow:0 15px 40px #00122055}
 small{font-size:23px;color:#9ddffd;letter-spacing:3px}h2{font-size:40px;margin:12px 0 25px}.result{display:flex;justify-content:space-between;margin:10px 0}.track{height:15px;background:#ffffff20;border-radius:8px;overflow:hidden;margin:0 0 24px}.bar{height:100%;background:linear-gradient(90deg,#21b4fa,#b8f9f5);width:0;transition:width .2s}
 #catalog{position:absolute;bottom:20px;left:200px;right:60px;display:none;gap:10px;flex-wrap:wrap;align-items:center}.pill{color:#d7f6ff;border-radius:20px;background:#0e2d4de6;border:1px solid #8beafeaa;padding:10px 18px;font:600 24px system-ui}
 @keyframes arrive{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}.orbit{transform-origin:center;animation:rotate 1.2s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}
@@ -13,4 +13,4 @@ small{font-size:23px;color:#9ddffd;letter-spacing:3px}h2{font-size:40px;margin:1
 <body><main id="canvas"><section id="mediaStage" hidden></section><section id="effect" hidden><div id="mark"></div><h1 id="name"></h1></section>
 <section id="poll" hidden><small>LIVE POLL · 觀眾即時投票</small><h2 id="question"></h2><div id="pollOptions"></div></section>
 <div id="catalog"></div></main>
-<script src="/prism-overlay-test/prism-display/shared.js?v=4"></script><script src="/prism-overlay-test/prism-display/assets.js?v=4"></script><script src="/prism-overlay-test/prism-display/mobile.js?v=4"></script></body></html>
+<script src="/prism-overlay-test/prism-display/shared.js?v=5"></script><script src="/prism-overlay-test/prism-display/assets.js?v=5"></script><script src="/prism-overlay-test/prism-display/mobile.js?v=5"></script></body></html>
