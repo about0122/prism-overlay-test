@@ -12,6 +12,17 @@ function clearEffect(){
 }
 function done(){clearEffect();next()}
 function showApproved(e,asset){
+ if(asset.animation){
+  if(Date.now()>=e.expiresAt){done();return}
+  active=true;
+  const img=new Image();
+  img.onerror=()=>{img.onerror=null;if(asset.thumbnail)img.src=asset.thumbnail;else done()};
+  img.src=asset.animation;
+  $("mediaStage").replaceChildren(img);$("mediaStage").hidden=false;
+  if(asset.audio){const a=new Audio(asset.audio);activeAudio=a;a.preload="auto";a.play().catch(()=>{})}
+  clearTimeout(timer);timer=setTimeout(done,asset.durationMs);
+  return;
+ }
  active=true;const v=document.createElement("video");activeVideo=v;v.playsInline=true;v.preload="auto";v.autoplay=true;v.muted=false;v.src=asset.url;
  $("mediaStage").replaceChildren(v);$("mediaStage").hidden=false;
  let started=false,mutedRetry=false;
