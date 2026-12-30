@@ -1,6 +1,6 @@
 "use strict";
 const API="https://nuclearrod-prism-relay-candidate.streamgate-7x4m2.workers.dev/view-cc2228f91759651e5d8d86a2d10bc134/snapshot";
-function requestSnapshot(){return new Promise((resolve,reject)=>{const sent=performance.now();const r=new XMLHttpRequest();r.open("GET",API,true);r.timeout=6000;r.withCredentials=false;r.onload=()=>{if(r.status!==200){reject(Error(String(r.status)));return;}try{const data=JSON.parse(r.responseText);data._clientRtt=Math.max(0,performance.now()-sent);resolve(data);}catch{reject(Error("json"));}};r.onerror=r.ontimeout=()=>reject(Error("network"));r.onabort=()=>reject(Error("abort"));r.send();});}
+function requestSnapshot(){return new Promise((resolve,reject)=>{const sent=performance.now();const r=new XMLHttpRequest();r.open("GET",API,true);r.setRequestHeader("Accept","application/json; prism-clock-weight=1");r.timeout=6000;r.withCredentials=false;r.onload=()=>{if(r.status!==200){reject(Error(String(r.status)));return;}try{const data=JSON.parse(r.responseText);data._clientRtt=Math.max(0,performance.now()-sent);resolve(data);}catch{reject(Error("json"));}};r.onerror=r.ontimeout=()=>reject(Error("network"));r.onabort=()=>reject(Error("abort"));r.send();});}
 function delay(ms){return new Promise(r=>setTimeout(r,ms));}
 async function connect(receive,status){
  let stopped=false,backoff=1000,lastActive=Date.now();

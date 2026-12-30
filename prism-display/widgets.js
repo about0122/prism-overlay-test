@@ -11,7 +11,7 @@ export function validWidgets(w,approved=new Set()){
   if(w===undefined)return true; // v6 prior publisher is compatible
   if(!exact(w,['clock','qr'])||!Array.isArray(w.qr)||w.qr.length>12)return false;
   const c=w.clock;
-  if(c!==null&&(!exact(c,clockFields)||!rect(c)||typeof c.visible!=='boolean'||!FONTS.includes(c.font)||!Number.isInteger(c.fontSize)||c.fontSize<12||c.fontSize>120||typeof c.color!=='string'||!/^#[0-9A-Fa-f]{6}$/.test(c.color)||typeof c.showDate!=='boolean'))return false;
+  if(c!==null&&(!(exact(c,clockFields)||(exact(c,[...clockFields,'bold'])&&typeof c.bold==='boolean'))||!rect(c)||typeof c.visible!=='boolean'||!FONTS.includes(c.font)||!Number.isInteger(c.fontSize)||c.fontSize<12||c.fontSize>120||typeof c.color!=='string'||!/^#[0-9A-Fa-f]{6}$/.test(c.color)||typeof c.showDate!=='boolean'))return false;
   const ids=new Set();
   for(const q of w.qr){if(!exact(q,qrFields)||!rect(q)||typeof q.visible!=='boolean'||typeof q.assetId!=='string'||!/^[a-f0-9]{32}$/.test(q.assetId)||!approved.has(q.assetId)||ids.has(q.assetId))return false;ids.add(q.assetId)}
   return true;
@@ -20,7 +20,7 @@ const copyRect=x=>({x:x.x,y:x.y,width:x.width,height:x.height});
 export function projectWidgets(owner,w,approved=new Set()){
   if(owner!=='mobile'||!w||!validWidgets(w,approved))return EMPTY();
   const c=w.clock;
-  return {clock:c?.visible?{visible:true,...copyRect(c),font:c.font,fontSize:c.fontSize,color:c.color,showDate:c.showDate}:null,
+  return {clock:c?.visible?{visible:true,...copyRect(c),font:c.font,fontSize:c.fontSize,color:c.color,showDate:c.showDate,...(typeof c.bold==="boolean"?{bold:c.bold}:{})}:null,
     qr:w.qr.filter(q=>q.visible).map(q=>({visible:true,assetId:q.assetId,...copyRect(q)}))};
 }
 export function clockText(at,showDate){
@@ -42,7 +42,7 @@ export function createWidgetsRenderer(layer,approvedPaths,doc=document){
    const state=projectWidgets(owner,w,ids),key=JSON.stringify(state);
    if(key===last){this.tick(at);return}
    const parts=[];clockNode=null;
-   if(state.clock){const c=state.clock;clockNode=make('div');styles(clockNode,c);Object.assign(clockNode.style,{fontFamily:c.font,fontSize:c.fontSize+'px',color:c.color,whiteSpace:'pre-line',lineHeight:'1.1',textShadow:'0 2px 5px #000'});showDate=c.showDate;parts.push(clockNode)}
+   if(state.clock){const c=state.clock;clockNode=make('div');styles(clockNode,c);Object.assign(clockNode.style,{fontFamily:c.font,fontSize:c.fontSize+'px',fontWeight:c.bold===true?'700':c.bold===false?'400':'600',color:c.color,whiteSpace:'pre-line',lineHeight:'1.1',textShadow:'0 2px 5px #000'});showDate=c.showDate;parts.push(clockNode)}
    for(const q of state.qr){let path=approvedPaths[q.assetId];if(typeof path!=='string'||!/^\/prism-overlay-test\/widgets\/assets\/[a-f0-9]{32}\.png$/.test(path))continue;const img=make('img');styles(img,q);img.alt='';img.style.objectFit='contain';img.src=path;parts.push(img)}
    layer.replaceChildren(...parts);last=key;this.tick(at);
   }

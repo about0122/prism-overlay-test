@@ -1,4 +1,4 @@
-import {validWidgets,projectWidgets,clockText} from "./widgets.js";
+import {validWidgets,projectWidgets,clockText} from "./widgets.js?v=8";
 import {VipScheduler,makeXhrAssetLoader} from "./vip-scheduler.js";
 import {createVipLayer} from "./vip-layer.js";
 const base="https://nuclearrod-prism-relay-candidate.streamgate-7x4m2.workers.dev/view-cc2228f91759651e5d8d86a2d10bc134",layer=document.getElementById("widgetLayer"),vipLayer=document.getElementById("vipLayer"),vipUI=createVipLayer(vipLayer);
@@ -13,7 +13,7 @@ function widget(owner,w){
  const s=(validWidgets(w,ids)&&(w?.qr?.length||0)<=1)?projectWidgets(owner,w,ids):{clock:null,qr:[]};
  const key=JSON.stringify(s);if(key===current){tick();return}
  let nodes=[];clockNode=null;
- if(s.clock){const c=s.clock;clockNode=document.createElement("div");rect(clockNode,c);Object.assign(clockNode.style,{fontFamily:c.font,fontSize:c.fontSize+"px",color:c.color,whiteSpace:"pre-line",lineHeight:"1.1",textShadow:"0 2px 5px #000"});clockWithDate=c.showDate;nodes.push(clockNode);}
+ if(s.clock){const c=s.clock;clockNode=document.createElement("div");rect(clockNode,c);Object.assign(clockNode.style,{fontFamily:c.font,fontSize:c.fontSize+"px",fontWeight:c.bold===true?"700":c.bold===false?"400":"600",color:c.color,whiteSpace:"pre-line",lineHeight:"1.1",textShadow:"0 2px 5px #000"});clockWithDate=c.showDate;nodes.push(clockNode);}
  for(const q of s.qr){const img=document.createElement("img");img.alt="";rect(img,q);img.style.objectFit="contain";img.onerror=()=>{img.hidden=true};img.src=base+"/asset/"+q.assetId;nodes.push(img)}
  layer.replaceChildren(...nodes);current=key;tick();
 }
