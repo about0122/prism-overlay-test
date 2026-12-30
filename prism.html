@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://nuclearrod-prism-relay-candidate.streamgate-7x4m2.workers.dev; media-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'"><title>PRISM 1080p｜測試疊加</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://nuclearrod-prism-relay-candidate.streamgate-7x4m2.workers.dev; media-src 'self' blob:; img-src 'self' data: blob: https://nuclearrod-prism-relay-candidate.streamgate-7x4m2.workers.dev; base-uri 'none'; object-src 'none'; form-action 'none'"><title>PRISM 1080p｜測試疊加</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:transparent;overflow:hidden;color:#fff;font:600 34px system-ui}
 #canvas{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%) scale(var(--fit,1));pointer-events:none}
@@ -10,8 +10,9 @@ small{font-size:23px;color:#9ddffd;letter-spacing:3px}h2{font-size:40px;margin:1
 @keyframes arrive{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}.orbit{transform-origin:center;animation:rotate 1.2s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}
 #poll h2{line-height:1.1;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#poll .result{gap:12px;line-height:1.1;margin:6px 0}#poll .track{margin-bottom:16px}#poll .result span:first-child{min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#poll .result span:last-child{flex-shrink:0;white-space:nowrap}
 #mediaStage{position:absolute;inset:0;pointer-events:none}#mediaStage[hidden]{display:none}#mediaStage video,#mediaStage img{width:100%;height:100%;object-fit:contain;display:block}
+#widgetLayer,#vipLayer{position:absolute;inset:0;pointer-events:none;background:transparent;overflow:hidden}#vipLayer[hidden]{display:none}
 </style>
-<body><main id="canvas"><section id="mediaStage" hidden></section><section id="effect" hidden><div id="mark"></div><h1 id="name"></h1></section>
+<body><main id="canvas"><section id="widgetLayer"></section><section id="mediaStage" hidden></section><section id="effect" hidden><div id="mark"></div><h1 id="name"></h1></section>
 <section id="poll" hidden><small>LIVE POLL · 觀眾即時投票</small><h2 id="question"></h2><div id="pollOptions"></div></section>
-<div id="catalog"></div></main>
-<script src="/prism-overlay-test/prism-display/shared.js?v=6"></script><script src="/prism-overlay-test/prism-display/assets.js?v=6"></script><script src="/prism-overlay-test/prism-display/mobile.js?v=6"></script></body></html>
+<div id="catalog"></div><section id="vipLayer" hidden></section></main>
+<script src="/prism-overlay-test/prism-display/shared.js?v=7"></script><script src="/prism-overlay-test/prism-display/assets.js?v=7"></script><script src="/prism-overlay-test/prism-display/mobile.js?v=7"></script><script type="module" src="/prism-overlay-test/prism-display/extras.js?v=7"></script></body></html>
