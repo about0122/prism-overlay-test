@@ -12,7 +12,7 @@ export function createVipLayer(layer,doc=document,makeAudio=(s)=>new Audio(s),re
   show(media,displayLabel){
    if(!media||typeof media.visual!=='string'||!media.visual.startsWith('blob:')||typeof media.audio!=='string'||!media.audio.startsWith('blob:')||typeof displayLabel!=='string'||displayLabel.length>24||!LABEL.test(displayLabel))throw Error('invalid media');
    hide();const img=doc.createElement('img');img.alt='';img.src=media.visual;Object.assign(img.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',pointerEvents:'none'});
-   const top=text('\u5927\u5496\u51fa\u6c92',648,48,'#fff4bb'),name=text(displayLabel,728,72,'#ffe176'),bottom=text('\u62b5\u9054\u6838\u80fd\u68d2\u804a\u5929\u5ba4',808,48,'#f5faff');
+   const top=text('\u5927\u5496\u51fa\u6c92',648,48,'#fff4bb'),name=text(displayLabel,728,72,'#ffe176'),bottom=text('\u62b5\u9054\u6838\u80fd\u68d2\u76f4\u64ad',808,48,'#f5faff');
    layer.replaceChildren(img,top,name,bottom);layer.hidden=false;
    audio=media.audioElement||makeAudio(media.audio);audio.preload='auto';audio.play().catch(()=>{}); // iOS autoplay policy may deny; don't replay
   },

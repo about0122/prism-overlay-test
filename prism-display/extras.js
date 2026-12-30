@@ -1,6 +1,6 @@
 import {validWidgets,projectWidgets,clockText} from "./widgets.js?v=8";
 import {VipScheduler,makeXhrAssetLoader} from "./vip-scheduler.js";
-import {createVipLayer} from "./vip-layer.js";
+import {createVipLayer} from "./vip-layer.js?v=9";
 const base="https://nuclearrod-prism-relay-candidate.streamgate-7x4m2.workers.dev/view-cc2228f91759651e5d8d86a2d10bc134",layer=document.getElementById("widgetLayer"),vipLayer=document.getElementById("vipLayer"),vipUI=createVipLayer(vipLayer);
 let store=null;try{store=localStorage}catch{}
 const binaryLoader=makeXhrAssetLoader(base);
